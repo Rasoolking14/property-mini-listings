@@ -1,0 +1,105 @@
+/* ===========================================================
+   Homes & Beyond — global styles & design tokens
+   Direction: Cape Town coastal. Atlantic teal + warm sandstone,
+   a sunset-coral accent reserved for favourites and emphasis.
+   =========================================================== */
+
+:root {
+  /* Colour — grounded in the Atlantic seaboard */
+  --ink: #14302e;          /* deep sea-green near-black, primary text */
+  --sea: #1c6b66;          /* Atlantic teal, primary actions */
+  --sea-deep: #0f4b47;     /* pressed / hover teal */
+  --sand: #f2ebdd;         /* warm bone, page background */
+  --surface: #ffffff;      /* cards */
+  --surface-warm: #fbf7ef; /* secondary surface */
+  --coral: #e26a4b;        /* sunset accent — favourites, emphasis */
+  --coral-deep: #c8533a;
+  --coral-soft: #f7d9cd;
+  --muted: #6e827c;        /* secondary text */
+  --line: #e4dccb;         /* hairline borders on sand */
+  --line-soft: #eee7d8;
+
+  /* Type */
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+
+  /* Radius & shadow */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --shadow-card: 0 1px 2px rgba(20, 48, 46, 0.04),
+    0 12px 28px -16px rgba(20, 48, 46, 0.22);
+  --shadow-lift: 0 2px 4px rgba(20, 48, 46, 0.06),
+    0 22px 44px -20px rgba(20, 48, 46, 0.30);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--sand);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+button,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--sea);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (max-width: 600px) {
+  .shell {
+    padding: 0 16px;
+  }
+}
+
+/* Respect reduced-motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
